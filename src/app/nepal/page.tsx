@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Shree Shiv Parvati Traders",
     description:
       "Nepal branch — wholesale potatoes & onions in Malangwa, Sarlahi. Owner Himanshu Raj Narayan.",
-    images: ["/images/nepal-business-card.png"],
+    images: ["/images/shiv-parvati.png"],
   },
 };
 

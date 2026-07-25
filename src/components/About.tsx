@@ -120,18 +120,20 @@ export function About() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="relative mx-auto mt-14 w-full max-w-3xl">
-            <div className="absolute -inset-2 bg-gradient-to-br from-gold/40 via-maroon/10 to-transparent" />
-            <Image
-              src={site.aboutCardImage}
-              alt={`${site.nameHi} and ${site.houseHi} business cards`}
-              width={1200}
-              height={700}
-              className="relative w-full border border-gold/40 bg-paper object-contain p-3 shadow-[0_18px_40px_rgba(28,20,16,0.1)]"
-            />
-          </div>
-        </Reveal>
+        {site.aboutCardImage ? (
+          <Reveal delay={0.12}>
+            <div className="relative mx-auto mt-14 w-full max-w-3xl">
+              <div className="absolute -inset-2 bg-gradient-to-br from-gold/40 via-maroon/10 to-transparent" />
+              <Image
+                src={site.aboutCardImage}
+                alt={`${site.nameHi} and ${site.houseHi} business cards`}
+                width={1200}
+                height={700}
+                className="relative w-full border border-gold/40 bg-paper object-contain p-3 shadow-[0_18px_40px_rgba(28,20,16,0.1)]"
+              />
+            </div>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );

@@ -21,7 +21,6 @@ export const nepalSite: SiteContent = {
   mapsUrl: "https://maps.app.goo.gl/R2RJNdzZG5SfqEAv7?g_st=iwb",
   marquee:
     "नेपाल शाखा — श्री शिव पार्वती ट्रेडर्स · आलू एवं प्याज के थोक विक्रेता · मलंगवा, सर्लाही",
-  aboutCardImage: "/images/nepal-business-card.png",
   logoImage: "/images/shiv-parvati.png",
   heroImage: "/images/nepal-hero.jpg",
   instagram: {

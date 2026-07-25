@@ -42,7 +42,7 @@ export type SiteContent = {
   shopNo: string;
   mapsUrl: string;
   marquee: string;
-  aboutCardImage: string;
+  aboutCardImage?: string;
   logoImage: string;
   heroImage: string;
   instagram: {
