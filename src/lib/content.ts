@@ -22,7 +22,6 @@ export const indiaSite: SiteContent = {
   mapsUrl: "https://maps.app.goo.gl/sQegAhiqoLSH1Yjv7?g_st=iwb",
   marquee:
     "1970 से गुणवत्ता, ईमानदारी और विश्वास की परंपरा - चार पीढ़ियों से आपके भरोसे का नाम।",
-  aboutCardImage: "/images/both-cards.png",
   logoImage: "/images/logo.png",
   heroImage: "/images/hero-produce.jpg",
   instagram: {
