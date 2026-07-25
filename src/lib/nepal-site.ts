@@ -143,6 +143,14 @@ export const nepalSite: SiteContent = {
       src: "/images/gallery/nepal/nepal-07.png",
       alt: "Evening gathering outside the shop",
     },
+    {
+      src: "/images/gallery/nepal/nepal-08.png",
+      alt: "Hand holding fresh red onions for wholesale",
+    },
+    {
+      src: "/images/gallery/nepal/nepal-09.png",
+      alt: "Onion pile with hibiscus offering at the shop",
+    },
   ],
   navLinks: [
     { href: "#products", label: "Products" },

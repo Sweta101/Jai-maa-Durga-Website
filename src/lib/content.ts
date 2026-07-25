@@ -173,6 +173,14 @@ export const indiaSite: SiteContent = {
       src: "/images/gallery/gallery-11.jpg",
       alt: "Shop interior with stacked produce bags",
     },
+    {
+      src: "/images/gallery/gallery-12.png",
+      alt: "Hand holding fresh red onions for wholesale",
+    },
+    {
+      src: "/images/gallery/gallery-13.png",
+      alt: "Onion pile with hibiscus offering at the shop",
+    },
   ],
   navLinks: [
     { href: "#products", label: "Products" },
