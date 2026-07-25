@@ -42,7 +42,7 @@ export function Hero() {
 
       <motion.div
         style={{ opacity }}
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:justify-center md:px-8 md:pb-20 md:pt-24"
+        className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-36 md:justify-center md:px-8 md:pb-20 md:pt-32"
       >
         <div className="grid items-end gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-center">
           <div>

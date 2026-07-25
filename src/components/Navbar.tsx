@@ -6,6 +6,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { business, navLinks } from "@/lib/content";
 import { cn, whatsappLink } from "@/lib/utils";
 import { InstagramIcon } from "@/components/InstagramIcon";
+import { TrustMarquee } from "@/components/TrustMarquee";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,14 +21,16 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "bg-paper/90 shadow-[0_10px_40px_rgba(28,20,16,0.08)] backdrop-blur-md"
-          : "bg-transparent",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
+      <TrustMarquee />
+      <div
+        className={cn(
+          "transition-all duration-500",
+          scrolled
+            ? "bg-paper/90 shadow-[0_10px_40px_rgba(28,20,16,0.08)] backdrop-blur-md"
+            : "bg-transparent",
+        )}
+      >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
         <a href="#top" className="flex items-center gap-3">
           <Image
@@ -147,6 +150,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+      </div>
     </header>
   );
 }

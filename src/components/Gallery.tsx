@@ -67,10 +67,6 @@ export function Gallery() {
               <h2 className="font-display mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink md:text-5xl">
                 From the mandi floor.
               </h2>
-              <p className="mt-4 max-w-2xl text-ink-muted md:text-lg">
-                Each photo steps forward, then the next — click to stop and open
-                it.
-              </p>
             </div>
 
             <button
