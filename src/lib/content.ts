@@ -5,10 +5,10 @@ export const business = {
   nameEn: "Jai Maa Durga Aaloo Bhandaar",
   relatedFirmLabelHi: "संबंधित फर्म",
   relatedFirmLabelEn: "Related firm",
-  houseHi: "श्री दीनानारायण एंड ग्रैंडसन्स",
-  houseEn: "Shri Dinanarayan & Grandsons",
+  houseHi: "श्री दीपनारायण एंड ग्रैंडसन्स",
+  houseEn: "Shri Deepnarayan & Grandsons",
   fullNameHi:
-    "जय माँ दुर्गा आलू भण्डार संबंधित फर्म श्री दीनानारायण एंड ग्रैंडसन्स",
+    "जय माँ दुर्गा आलू भण्डार संबंधित फर्म श्री दीपनारायण एंड ग्रैंडसन्स",
   taglineHi: "आलू, प्याज के थोक विक्रेता एवं कमीशन एजेन्ट्स",
   taglineEn: "Wholesale sellers & commission agents for potatoes and onions",
   shopNo: "03",
