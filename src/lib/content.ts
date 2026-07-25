@@ -1,11 +1,11 @@
-import type { SiteContent } from "@/lib/site-types";
+﻿import type { SiteContent } from "@/lib/site-types";
 
 export const indiaSite: SiteContent = {
   id: "india",
   path: "/",
   sisterPath: "/nepal",
-  sisterLabelHi: "नेपाल शाखा — श्री शिव पार्वती ट्रेडर्स",
-  sisterLabelEn: "Nepal branch — Shree Shiv Parvati Traders",
+  sisterLabelHi: "नेपाल शाखा - श्री शिव पार्वती ट्रेडर्स",
+  sisterLabelEn: "Nepal branch - Shree Shiv Parvati Traders",
   nameHi: "जय माँ दुर्गा आलू भण्डार",
   shortNameHi: "आलू भण्डार",
   blessingHi: "जय माँ दुर्गा",
@@ -114,7 +114,7 @@ export const indiaSite: SiteContent = {
       titleHi: "आलू",
       titleEn: "Potatoes",
       blurb:
-        "Fresh wholesale potatoes sourced for mandi buyers, retailers, and bulk orders — steady supply through the season.",
+        "Fresh wholesale potatoes sourced for mandi buyers, retailers, and bulk orders - steady supply through the season.",
       image: "/images/product-potato.jpg",
       accent: "#A67C52",
     },
@@ -143,7 +143,7 @@ export const indiaSite: SiteContent = {
     },
     {
       src: "/images/gallery/gallery-04.jpg",
-      alt: "जय माँ दुर्गा आलू भण्डार — Shop No. 03 storefront",
+      alt: "जय माँ दुर्गा आलू भण्डार - Shop No. 03 storefront",
     },
     {
       src: "/images/gallery/gallery-05.jpg",
@@ -182,7 +182,7 @@ export const indiaSite: SiteContent = {
   ],
 };
 
-/** @deprecated use useSite() — kept for gradual migration */
+/** @deprecated use useSite() - kept for gradual migration */
 export const business = indiaSite;
 export const products = indiaSite.products;
 export const gallery = indiaSite.gallery;

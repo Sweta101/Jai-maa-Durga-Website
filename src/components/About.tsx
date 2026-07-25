@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -19,11 +19,17 @@ export function About() {
       titleEn: "Potatoes & onions",
       body: site.taglineEn,
     },
-    {
-      titleHi: "परिवार का व्यवसाय",
-      titleEn: "Family business",
-      body: `Owned by ${site.owner.nameEn}. Related firm: ${site.houseEn}.`,
-    },
+    site.relatedFirmLabelHi
+      ? {
+          titleHi: "परिवार का व्यवसाय",
+          titleEn: "Family business",
+          body: `Owned by ${site.owner.nameEn}. Related firm: ${site.houseEn}.`,
+        }
+      : {
+          titleHi: "स्थानीय थोक व्यापार",
+          titleEn: "Local wholesale",
+          body: `Owned by ${site.owner.nameEn}. Based in ${site.houseEn}.`,
+        },
   ];
 
   return (
@@ -40,11 +46,13 @@ export function About() {
             {site.nameHi}
           </h2>
           <p className="mt-2 max-w-2xl text-ink-muted md:text-lg">
-            {site.relatedFirmLabelHi}: {site.houseHi}
+            {site.relatedFirmLabelHi
+              ? `${site.relatedFirmLabelHi}: ${site.houseHi}`
+              : site.houseHi}
           </p>
         </Reveal>
 
-        {/* Owner portrait — artistic feature */}
+        {/* Owner portrait - artistic feature */}
         <div className="mt-12 grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
           <Reveal>
             <div className="relative mx-auto w-full max-w-[320px]">
@@ -63,7 +71,7 @@ export function About() {
               >
                 <Image
                   src={site.owner.image}
-                  alt={`${site.owner.nameEn} — Owner`}
+                  alt={`${site.owner.nameEn} - Owner`}
                   fill
                   className="object-cover object-top"
                   sizes="320px"
@@ -87,16 +95,22 @@ export function About() {
 
           <Reveal delay={0.1}>
             <div className="border-l-4 border-maroon pl-5">
-              <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-                {site.relatedFirmLabelEn} · {site.relatedFirmLabelHi}
-              </p>
-              <p className="font-deva mt-2 text-2xl font-semibold text-ink md:text-3xl">
+              {site.relatedFirmLabelHi ? (
+                <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
+                  {site.relatedFirmLabelEn} · {site.relatedFirmLabelHi}
+                </p>
+              ) : null}
+              <p
+                className={`font-deva text-2xl font-semibold text-ink md:text-3xl ${
+                  site.relatedFirmLabelHi ? "mt-2" : ""
+                }`}
+              >
                 {site.houseHi}
               </p>
               <p className="mt-1 text-sm text-ink-muted">{site.houseEn}</p>
 
               <p className="font-deva mt-5 text-lg text-maroon">
-                प्रो० / Owner — {site.owner.nameHi}
+                प्रो० / Owner - {site.owner.nameHi}
               </p>
               <p className="text-ink-muted">{site.owner.nameEn}</p>
               <p className="mt-2 text-sm text-ink-muted">
@@ -105,7 +119,7 @@ export function About() {
             </div>
 
             <p className="mt-6 text-ink-muted leading-relaxed">
-              {site.taglineHi}. {site.taglineEn} — led by {site.owner.nameEn}.
+              {site.taglineHi}. {site.taglineEn} - led by {site.owner.nameEn}.
             </p>
 
             <ul className="mt-8 space-y-5">

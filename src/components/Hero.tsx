@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -29,7 +29,7 @@ export function Hero() {
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
           src={site.heroImage}
-          alt={`${site.nameHi} — wholesale potatoes and onions`}
+          alt={`${site.nameHi} - wholesale potatoes and onions`}
           fill
           priority
           className="object-cover object-center"
@@ -73,10 +73,14 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.16 }}
               className="font-deva mt-4 text-lg font-bold leading-snug tracking-wide text-white md:text-2xl"
             >
-              <span className="text-gold-bright drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                {site.relatedFirmLabelHi}
-              </span>
-              <span className="text-white/90"> — </span>
+              {site.relatedFirmLabelHi ? (
+                <>
+                  <span className="text-gold-bright drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
+                    {site.relatedFirmLabelHi}
+                  </span>
+                  <span className="text-white/90"> - </span>
+                </>
+              ) : null}
               <span className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
                 {site.houseHi}
               </span>
@@ -97,7 +101,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.22 }}
               className="mt-3 font-deva text-sm text-gold-soft"
             >
-              प्रो० — {site.owner.nameHi} ({site.owner.nameEn})
+              प्रो० - {site.owner.nameHi} ({site.owner.nameEn})
             </motion.p>
 
             <motion.div

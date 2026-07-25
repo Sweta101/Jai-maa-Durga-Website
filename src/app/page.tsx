@@ -1,4 +1,4 @@
-import { indiaSite } from "@/lib/content";
+﻿import { indiaSite } from "@/lib/content";
 import { SiteHome } from "@/components/SiteHome";
 
 export default function Home() {

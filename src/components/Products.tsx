@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -17,7 +17,7 @@ export function Products() {
             Our trade
           </p>
           <h2 className="font-display mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink md:text-5xl">
-            Potatoes &amp; onions — built for the mandi.
+            Potatoes &amp; onions - built for the mandi.
           </h2>
           <p className="mt-4 max-w-2xl text-ink-muted md:text-lg">
             {site.taglineEn}

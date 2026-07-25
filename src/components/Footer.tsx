@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +24,9 @@ export function Footer() {
               {site.nameHi}
             </p>
             <p className="font-deva text-xs text-ink-muted">
-              {site.relatedFirmLabelHi}: {site.houseHi}
+              {site.relatedFirmLabelHi
+                ? `${site.relatedFirmLabelHi}: ${site.houseHi}`
+                : site.houseHi}
             </p>
           </div>
         </div>

@@ -1,26 +1,24 @@
-import type { SiteContent } from "@/lib/site-types";
+﻿import type { SiteContent } from "@/lib/site-types";
 
 export const nepalSite: SiteContent = {
   id: "nepal",
   path: "/nepal",
   sisterPath: "/",
-  sisterLabelHi: "भारत शाखा — जय माँ दुर्गा आलू भण्डार",
-  sisterLabelEn: "India branch — Jai Maa Durga Aaloo Bhandaar",
+  sisterLabelHi: "भारत शाखा - जय माँ दुर्गा आलू भण्डार",
+  sisterLabelEn: "India branch - Jai Maa Durga Aaloo Bhandaar",
   nameHi: "श्री शिव पार्वती ट्रेडर्स",
   shortNameHi: "शिव पार्वती ट्रेडर्स",
   blessingHi: "॥ श्री गणेशाय नमः ॥",
   nameEn: "Shree Shiv Parvati Traders",
-  relatedFirmLabelHi: "परिवार",
-  relatedFirmLabelEn: "Family",
   houseHi: "मलंगवा, सर्लाही (नेपाल)",
   houseEn: "Malangwa, Sarlahi (Nepal)",
-  fullNameHi: "श्री शिव पार्वती ट्रेडर्स — मलंगवा, सर्लाही (नेपाल)",
+  fullNameHi: "श्री शिव पार्वती ट्रेडर्स - मलंगवा, सर्लाही (नेपाल)",
   taglineHi: "आलू एवं प्याज के थोक विक्रेता",
   taglineEn: "Wholesale dealers of potatoes and onions",
   shopNo: "९",
   mapsUrl: "https://maps.app.goo.gl/R2RJNdzZG5SfqEAv7?g_st=iwb",
   marquee:
-    "नेपाल शाखा — श्री शिव पार्वती ट्रेडर्स · आलू एवं प्याज के थोक विक्रेता · मलंगवा, सर्लाही",
+    "नेपाल शाखा - श्री शिव पार्वती ट्रेडर्स · आलू एवं प्याज के थोक विक्रेता · मलंगवा, सर्लाही",
   logoImage: "/images/shiv-parvati.png",
   heroImage: "/images/nepal-hero.jpg",
   instagram: {
@@ -64,14 +62,14 @@ export const nepalSite: SiteContent = {
     },
     {
       roleHi: "संपर्क",
-      roleEn: "Mobile",
-      nameHi: "हिमांशु राज नारायण",
-      nameEn: "Second line",
-      phone: "9854055956",
-      countryCode: "977",
-      countryLabel: "Nepal",
+      roleEn: "India contact",
+      nameHi: "भारत",
+      nameEn: "India line",
+      phone: "9110979474",
+      countryCode: "91",
+      countryLabel: "India",
       isOwner: false,
-      image: "/images/himanshu.jpg",
+      image: "",
     },
     {
       roleHi: "पिता",
@@ -118,24 +116,32 @@ export const nepalSite: SiteContent = {
   ],
   gallery: [
     {
-      src: "/images/gallery/gallery-01.jpg",
-      alt: "Onion and potato wholesale stock",
+      src: "/images/gallery/nepal/nepal-01.png",
+      alt: "Office desk at Shree Shiv Parvati Traders, Malangwa",
     },
     {
-      src: "/images/gallery/gallery-05.jpg",
-      alt: "Onion bags ready for dispatch",
+      src: "/images/gallery/nepal/nepal-02.png",
+      alt: "HIMANSHU reception desk at the Malangwa shop",
     },
     {
-      src: "/images/gallery/gallery-06.jpg",
-      alt: "Warehouse floor with onion mesh bags",
+      src: "/images/gallery/nepal/nepal-03.png",
+      alt: "श्री शिव पार्वती ट्रेडर्स shop front in Malangwa, Sarlahi",
     },
     {
-      src: "/images/gallery/gallery-08.jpg",
-      alt: "Truck loaded with onion bags",
+      src: "/images/gallery/nepal/nepal-04.png",
+      alt: "Himanshu Raj Narayan at the Malangwa office",
     },
     {
-      src: "/images/gallery/gallery-10.jpg",
-      alt: "Rows of onion bags for wholesale",
+      src: "/images/gallery/nepal/nepal-05.png",
+      alt: "Traditional puja ceremony with family",
+    },
+    {
+      src: "/images/gallery/nepal/nepal-06.png",
+      alt: "Reception office with HIMANSHU branding in Malangwa",
+    },
+    {
+      src: "/images/gallery/nepal/nepal-07.png",
+      alt: "Evening gathering outside the shop",
     },
   ],
   navLinks: [

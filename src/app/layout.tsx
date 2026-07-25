@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Fraunces, Manrope, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 
@@ -22,11 +22,11 @@ const devanagari = Noto_Serif_Devanagari({
 export const metadata: Metadata = {
   title: "जय माँ दुर्गा आलू भण्डार | Jai Maa Durga Aaloo Bhandaar",
   description:
-    "जय माँ दुर्गा आलू भण्डार संबंधित फर्म श्री दीपनारायण एंड ग्रैंडसन्स. Owner Vijay Kumar Shah. Wholesale potatoes & onions — Shop No. 03, Sitamarhi Mandi & Sonbarsa, Bihar.",
+    "जय माँ दुर्गा आलू भण्डार संबंधित फर्म श्री दीपनारायण एंड ग्रैंडसन्स. Owner Vijay Kumar Shah. Wholesale potatoes & onions - Shop No. 03, Sitamarhi Mandi & Sonbarsa, Bihar.",
   openGraph: {
     title: "Jai Maa Durga Aaloo Bhandaar",
     description:
-      "Related firm Shri Deepnarayan & Grandsons. Owner Vijay Kumar Shah — wholesale potatoes & onions in Sitamarhi.",
+      "Related firm Shri Deepnarayan & Grandsons. Owner Vijay Kumar Shah - wholesale potatoes & onions in Sitamarhi.",
     images: ["/images/logo.png"],
   },
 };

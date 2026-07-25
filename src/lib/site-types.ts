@@ -1,4 +1,4 @@
-export type SiteContact = {
+﻿export type SiteContact = {
   roleHi: string;
   roleEn: string;
   nameHi: string;
@@ -32,8 +32,8 @@ export type SiteContent = {
   shortNameHi: string;
   blessingHi: string;
   nameEn: string;
-  relatedFirmLabelHi: string;
-  relatedFirmLabelEn: string;
+  relatedFirmLabelHi?: string;
+  relatedFirmLabelEn?: string;
   houseHi: string;
   houseEn: string;
   fullNameHi: string;

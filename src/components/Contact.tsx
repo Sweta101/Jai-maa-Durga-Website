@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { Phone, MessageCircle } from "lucide-react";
@@ -29,7 +29,9 @@ export function Contact() {
               {site.nameHi}
             </p>
             <p className="mt-1 text-sm text-white/75">
-              {site.relatedFirmLabelHi}: {site.houseHi}
+              {site.relatedFirmLabelHi
+                ? `${site.relatedFirmLabelHi}: ${site.houseHi}`
+                : site.houseHi}
             </p>
           </div>
         </Reveal>

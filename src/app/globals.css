@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
   --maroon: #7a1520;
@@ -19,7 +19,7 @@
   --foreground: var(--ink);
 }
 
-/* Nepal — Shiv Parvati branch: deep blue + saffron (from business card) */
+/* Nepal - Shiv Parvati branch: deep blue + saffron (from business card) */
 [data-theme="nepal"] {
   --maroon: #0e3a66;
   --maroon-deep: #071e36;

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -103,7 +103,7 @@ export function Gallery() {
             {gallery.map((item, index) => {
               const isActive = index === active;
               return (
-                <motion.button
+                <button
                   key={item.src}
                   type="button"
                   onClick={() => {
@@ -112,29 +112,33 @@ export function Gallery() {
                     setLightbox(index);
                   }}
                   className={cn(
-                    "relative h-[260px] w-[200px] shrink-0 overflow-hidden md:h-[340px] md:w-[250px]",
+                    "relative h-[260px] w-[200px] shrink-0 border-0 bg-transparent p-0 outline-none md:h-[340px] md:w-[250px]",
                     isActive ? "z-10" : "z-0",
                   )}
-                  animate={{
-                    scale: isActive ? 1.12 : 0.88,
-                    opacity: isActive ? 1 : 0.45,
-                    y: isActive ? -12 : 8,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 160,
-                    damping: 18,
-                  }}
                 >
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    className="object-cover"
-                    sizes="250px"
-                    priority={index < 3}
-                  />
-                </motion.button>
+                  <motion.span
+                    className="absolute inset-0 block overflow-hidden bg-sand [backface-visibility:hidden] [transform:translateZ(0)]"
+                    animate={{
+                      scale: isActive ? 1.08 : 0.92,
+                      opacity: isActive ? 1 : 0.4,
+                      y: isActive ? -10 : 6,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 160,
+                      damping: 18,
+                    }}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      className="object-cover"
+                      sizes="250px"
+                      priority={index < 3}
+                    />
+                  </motion.span>
+                </button>
               );
             })}
           </motion.div>
