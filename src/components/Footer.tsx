@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { business, navLinks } from "@/lib/content";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 export function Footer() {
   return (
@@ -23,12 +24,21 @@ export function Footer() {
           </div>
         </div>
 
-        <nav className="flex flex-wrap gap-5 text-sm text-ink-muted">
+        <nav className="flex flex-wrap items-center gap-5 text-sm text-ink-muted">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="hover:text-maroon">
               {link.label}
             </a>
           ))}
+          <a
+            href={business.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-semibold text-maroon hover:text-maroon-soft"
+          >
+            <InstagramIcon className="size-4" />
+            @{business.instagram.handle}
+          </a>
         </nav>
 
         <p className="text-xs text-ink-muted">

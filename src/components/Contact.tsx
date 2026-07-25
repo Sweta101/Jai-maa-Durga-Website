@@ -6,6 +6,7 @@ import { business } from "@/lib/content";
 import { formatPhone, telLink, whatsappLink } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { GoogleMapsIcon } from "@/components/GoogleMapsIcon";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 export function Contact() {
   return (
@@ -15,42 +16,19 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-                Contact
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-semibold md:text-5xl">
-                Get in touch
-              </h2>
-              <p className="font-deva mt-3 text-lg text-gold-soft">
-                {business.nameHi}
-              </p>
-              <p className="mt-1 text-sm text-white/75">
-                {business.relatedFirmLabelHi}: {business.houseHi}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="h-24 w-20 shrink-0 overflow-hidden ring-2 ring-gold/70">
-                <Image
-                  src={business.owner.image}
-                  alt={business.owner.nameEn}
-                  width={80}
-                  height={96}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-gold">
-                  {business.owner.roleEn}
-                </p>
-                <p className="font-deva text-lg font-semibold">
-                  {business.owner.nameHi}
-                </p>
-                <p className="text-sm text-white/70">{business.owner.nameEn}</p>
-              </div>
-            </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+              Contact
+            </p>
+            <h2 className="font-display mt-3 text-3xl font-semibold md:text-5xl">
+              Get in touch
+            </h2>
+            <p className="font-deva mt-3 text-lg text-gold-soft">
+              {business.nameHi}
+            </p>
+            <p className="mt-1 text-sm text-white/75">
+              {business.relatedFirmLabelHi}: {business.houseHi}
+            </p>
           </div>
         </Reveal>
 
@@ -114,27 +92,43 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.08}>
-          <a
-            href={business.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 flex items-center gap-4 border border-white/15 bg-white px-5 py-4 text-ink transition hover:bg-[#f8f9fa]"
-          >
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e8f0fe]">
-              <GoogleMapsIcon className="size-7" />
-            </span>
-            <span className="min-w-0 flex-1 text-left">
-              <span className="block text-sm font-bold text-[#1a73e8]">
-                Open in Google Maps
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 border border-white/15 bg-white px-5 py-4 text-ink transition hover:bg-[#f8f9fa]"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e8f0fe]">
+                <GoogleMapsIcon className="size-7" />
               </span>
-              <span className="font-deva mt-0.5 block text-sm text-ink-muted">
-                दुकान नं. {business.shopNo} · {business.locations[0].addressHi}
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-sm font-bold text-[#1a73e8]">
+                  Open in Google Maps
+                </span>
+                <span className="font-deva mt-0.5 block text-sm text-ink-muted">
+                  दुकान नं. {business.shopNo} · {business.locations[0].addressHi}
+                </span>
               </span>
-            </span>
-            <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-[#1a73e8]">
-              Go →
-            </span>
-          </a>
+            </a>
+
+            <a
+              href={business.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 border border-white/15 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] px-5 py-4 text-white transition hover:brightness-110"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/20">
+                <InstagramIcon className="size-7" />
+              </span>
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-sm font-bold">Follow on Instagram</span>
+                <span className="mt-0.5 block text-sm text-white/90">
+                  @{business.instagram.handle}
+                </span>
+              </span>
+            </a>
+          </div>
         </Reveal>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">

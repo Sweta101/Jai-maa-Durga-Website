@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { business, navLinks } from "@/lib/content";
 import { cn, whatsappLink } from "@/lib/utils";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -73,6 +74,20 @@ export function Navbar() {
             </a>
           ))}
           <a
+            href={business.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className={cn(
+              "transition-colors",
+              scrolled
+                ? "text-ink-muted hover:text-maroon"
+                : "text-white/85 hover:text-gold-soft",
+            )}
+          >
+            <InstagramIcon className="size-5" />
+          </a>
+          <a
             href={whatsappLink(
               owner.phone,
               `Namaste, I want wholesale rates from ${business.nameEn}.`,
@@ -110,6 +125,16 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={business.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-maroon/20 px-4 py-3 text-center font-semibold text-maroon"
+              onClick={() => setOpen(false)}
+            >
+              <InstagramIcon className="size-4" />
+              Instagram
+            </a>
             <a
               href={whatsappLink(owner.phone, undefined, owner.countryCode)}
               target="_blank"

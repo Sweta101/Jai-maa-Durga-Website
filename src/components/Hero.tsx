@@ -7,6 +7,7 @@ import { MessageCircle } from "lucide-react";
 import { business } from "@/lib/content";
 import { whatsappLink } from "@/lib/utils";
 import { GoogleMapsIcon } from "@/components/GoogleMapsIcon";
+import { InstagramIcon } from "@/components/InstagramIcon";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -126,6 +127,15 @@ export function Hero() {
               >
                 <GoogleMapsIcon className="size-5" />
                 Shop on Maps
+              </a>
+              <a
+                href={business.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#fd1d1d]/60 hover:bg-white/10"
+              >
+                <InstagramIcon className="size-5" />
+                Instagram
               </a>
             </motion.div>
 

@@ -13,6 +13,10 @@ export const business = {
   taglineEn: "Wholesale sellers & commission agents for potatoes and onions",
   shopNo: "03",
   mapsUrl: "https://maps.app.goo.gl/sQegAhiqoLSH1Yjv7?g_st=iwb",
+  instagram: {
+    handle: "jaimaadurgaaalubhandar_03",
+    url: "https://www.instagram.com/jaimaadurgaaalubhandar_03?utm_source=qr",
+  },
   locations: [
     {
       id: "mandi",
