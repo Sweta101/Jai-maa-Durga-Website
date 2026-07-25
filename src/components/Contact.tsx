@@ -138,38 +138,33 @@ export function Contact() {
         </Reveal>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {business.locations.map((loc, i) => {
-            const mapsUrl =
-              loc.mapsUrl ||
-              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.mapQuery)}`;
-            return (
-              <Reveal key={loc.id} delay={0.1 + i * 0.06}>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-full items-start gap-3 border border-gold/20 bg-black/20 p-5 transition hover:border-gold/45"
-                >
-                  <GoogleMapsIcon className="mt-0.5 size-6 shrink-0" />
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold">
-                      {loc.labelEn}
+          {business.locations.map((loc, i) => (
+            <Reveal key={loc.id} delay={0.1 + i * 0.06}>
+              <a
+                href={loc.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full items-start gap-3 border border-gold/20 bg-black/20 p-5 transition hover:border-gold/45"
+              >
+                <GoogleMapsIcon className="mt-0.5 size-6 shrink-0" />
+                <div>
+                  <p className="text-xs uppercase tracking-[0.16em] text-gold">
+                    {loc.labelEn}
+                  </p>
+                  <p className="font-deva mt-1 text-lg">{loc.addressHi}</p>
+                  <p className="mt-1 text-sm text-white/70">{loc.addressEn}</p>
+                  {loc.detailHi !== "" ? (
+                    <p className="mt-2 text-sm font-semibold text-gold">
+                      {loc.detailHi}
                     </p>
-                    <p className="font-deva mt-1 text-lg">{loc.addressHi}</p>
-                    <p className="mt-1 text-sm text-white/70">{loc.addressEn}</p>
-                    {loc.detailHi ? (
-                      <p className="mt-2 text-sm font-semibold text-gold">
-                        {loc.detailHi}
-                      </p>
-                    ) : null}
-                    <p className="mt-3 text-sm font-semibold text-[#8ab4f8]">
-                      Google Maps में खोलें
-                    </p>
-                  </div>
-                </a>
-              </Reveal>
-            );
-          })}
+                  ) : null}
+                  <p className="mt-3 text-sm font-semibold text-[#8ab4f8]">
+                    Google Maps में खोलें
+                  </p>
+                </div>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
