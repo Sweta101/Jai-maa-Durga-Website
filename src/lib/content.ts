@@ -12,6 +12,7 @@ export const business = {
   taglineHi: "आलू, प्याज के थोक विक्रेता एवं कमीशन एजेन्ट्स",
   taglineEn: "Wholesale sellers & commission agents for potatoes and onions",
   shopNo: "03",
+  mapsUrl: "https://maps.app.goo.gl/sQegAhiqoLSH1Yjv7?g_st=iwb",
   locations: [
     {
       id: "mandi",
@@ -22,6 +23,7 @@ export const business = {
       detailHi: "दुकान नं. 03",
       detailEn: "Shop No. 03",
       mapQuery: "Krishi Utpadan Bazar Samiti Sitamarhi Bihar",
+      mapsUrl: "https://maps.app.goo.gl/sQegAhiqoLSH1Yjv7?g_st=iwb",
     },
     {
       id: "sonbarsa",
@@ -32,6 +34,7 @@ export const business = {
       detailHi: "",
       detailEn: "",
       mapQuery: "Hanuman Chowk Sonbarsa Sitamarhi Bihar",
+      mapsUrl: "https://maps.app.goo.gl/R2RJNdzZG5SfqEAv7?g_st=iwb",
     },
   ],
   owner: {
@@ -54,6 +57,7 @@ export const business = {
       countryCode: "91",
       countryLabel: "India",
       isOwner: true,
+      image: "/images/owner.jpg",
     },
     {
       roleHi: "पुत्र",
@@ -64,6 +68,7 @@ export const business = {
       countryCode: "91",
       countryLabel: "India",
       isOwner: false,
+      image: "/images/aditya.jpg",
     },
     {
       roleHi: "संपर्क",
@@ -74,6 +79,7 @@ export const business = {
       countryCode: "977",
       countryLabel: "Nepal",
       isOwner: false,
+      image: "",
     },
     {
       roleHi: "संपर्क",
@@ -84,6 +90,7 @@ export const business = {
       countryCode: "91",
       countryLabel: "India",
       isOwner: false,
+      image: "",
     },
   ],
 } as const;

@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { MessageCircle, MapPin } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { business } from "@/lib/content";
 import { whatsappLink } from "@/lib/utils";
+import { GoogleMapsIcon } from "@/components/GoogleMapsIcon";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -118,22 +119,28 @@ export function Hero() {
                 Get today&apos;s rates
               </a>
               <a
-                href="#products"
+                href={business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-gold/60 hover:bg-white/10"
               >
-                View products
+                <GoogleMapsIcon className="size-5" />
+                Shop on Maps
               </a>
             </motion.div>
 
-            <motion.p
+            <motion.a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.8 }}
-              className="mt-6 flex items-start gap-2 text-sm text-white/70"
+              className="mt-6 inline-flex items-start gap-2 text-sm text-white/70 transition hover:text-gold-soft"
             >
-              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
+              <GoogleMapsIcon className="mt-0.5 size-5 shrink-0" />
               <span>{business.locations[0].addressEn}</span>
-            </motion.p>
+            </motion.a>
           </div>
 
           <motion.div
