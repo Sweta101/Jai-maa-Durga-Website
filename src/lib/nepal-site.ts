@@ -119,14 +119,6 @@ export const nepalSite: SiteContent = {
   ],
   gallery: [
     {
-      src: "/images/shiv-parvati.png",
-      alt: "श्री शिव पार्वती",
-    },
-    {
-      src: "/images/nepal-business-card.png",
-      alt: "श्री शिव पार्वती ट्रेडर्स business card",
-    },
-    {
       src: "/images/gallery/gallery-01.jpg",
       alt: "Onion and potato wholesale stock",
     },
