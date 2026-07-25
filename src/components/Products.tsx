@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { products } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
+import { useSite } from "@/components/SiteProvider";
 
 export function Products() {
+  const site = useSite();
+  const products = site.products;
+
   return (
     <section id="products" className="relative bg-paper py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -17,8 +20,7 @@ export function Products() {
             Potatoes &amp; onions — built for the mandi.
           </h2>
           <p className="mt-4 max-w-2xl text-ink-muted md:text-lg">
-            One focus: reliable wholesale supply for buyers and retailers across
-            Sitamarhi and nearby markets.
+            {site.taglineEn}
           </p>
         </Reveal>
 

@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import { Phone, MessageCircle } from "lucide-react";
-import { business } from "@/lib/content";
 import { formatPhone, telLink, whatsappLink } from "@/lib/utils";
 import { Reveal } from "@/components/Reveal";
 import { GoogleMapsIcon } from "@/components/GoogleMapsIcon";
 import { InstagramIcon } from "@/components/InstagramIcon";
+import { useSite } from "@/components/SiteProvider";
 
 export function Contact() {
+  const site = useSite();
+
   return (
     <section id="contact" className="relative bg-maroon-deep py-20 text-paper md:py-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(201,162,39,0.18),transparent_40%)]" />
@@ -24,16 +26,16 @@ export function Contact() {
               Get in touch
             </h2>
             <p className="font-deva mt-3 text-lg text-gold-soft">
-              {business.nameHi}
+              {site.nameHi}
             </p>
             <p className="mt-1 text-sm text-white/75">
-              {business.relatedFirmLabelHi}: {business.houseHi}
+              {site.relatedFirmLabelHi}: {site.houseHi}
             </p>
           </div>
         </Reveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {business.contacts.map((person, i) => (
+          {site.contacts.map((person, i) => (
             <Reveal key={`${person.phone}-${person.countryCode}`} delay={i * 0.06}>
               <article className="border border-gold/25 bg-white/5 p-5 backdrop-blur-sm transition hover:border-gold/50 hover:bg-white/8 md:p-6">
                 <div className="flex gap-4">
@@ -61,7 +63,7 @@ export function Contact() {
                       <a
                         href={whatsappLink(
                           person.phone,
-                          `Namaste, I want to enquire about wholesale rates at ${business.nameEn}.`,
+                          `Namaste, I want to enquire about wholesale rates at ${site.nameEn}.`,
                           person.countryCode,
                         )}
                         target="_blank"
@@ -94,7 +96,7 @@ export function Contact() {
         <Reveal delay={0.08}>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <a
-              href={business.mapsUrl}
+              href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 border border-white/15 bg-white px-5 py-4 text-ink transition hover:bg-[#f8f9fa]"
@@ -107,13 +109,13 @@ export function Contact() {
                   Open in Google Maps
                 </span>
                 <span className="font-deva mt-0.5 block text-sm text-ink-muted">
-                  दुकान नं. {business.shopNo} · {business.locations[0].addressHi}
+                  दुकान नं. {site.shopNo} · {site.locations[0].addressHi}
                 </span>
               </span>
             </a>
 
             <a
-              href={business.instagram.url}
+              href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 border border-white/15 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] px-5 py-4 text-white transition hover:brightness-110"
@@ -124,7 +126,7 @@ export function Contact() {
               <span className="min-w-0 flex-1 text-left">
                 <span className="block text-sm font-bold">Follow on Instagram</span>
                 <span className="mt-0.5 block text-sm text-white/90">
-                  @{business.instagram.handle}
+                  @{site.instagram.handle}
                 </span>
               </span>
             </a>
@@ -132,7 +134,7 @@ export function Contact() {
         </Reveal>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {business.locations.map((loc, i) => (
+          {site.locations.map((loc, i) => (
             <Reveal key={loc.id} delay={0.1 + i * 0.06}>
               <a
                 href={loc.mapsUrl}

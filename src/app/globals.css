@@ -19,6 +19,24 @@
   --foreground: var(--ink);
 }
 
+/* Nepal — Shiv Parvati branch: deep blue + saffron (from business card) */
+[data-theme="nepal"] {
+  --maroon: #0e3a66;
+  --maroon-deep: #071e36;
+  --maroon-soft: #1a5a8f;
+  --gold: #d4a017;
+  --gold-bright: #f0c040;
+  --gold-soft: #f5e6b8;
+  --ink: #0f1b2d;
+  --ink-muted: #4a5d73;
+  --paper: #f8fbfe;
+  --sand: #e8eef4;
+  --navy: #0b2a4a;
+  --leaf: #2f7d4a;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

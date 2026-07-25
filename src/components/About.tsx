@@ -2,28 +2,30 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { business } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
-
-const pillars = [
-  {
-    titleHi: "थोक विक्रेता एवं कमीशन एजेन्ट्स",
-    titleEn: "Wholesale & commission",
-    body: business.taglineEn,
-  },
-  {
-    titleHi: "आलू और प्याज",
-    titleEn: "Potatoes & onions",
-    body: "Steady wholesale supply of potatoes and onions for traders, retailers, and bulk buyers.",
-  },
-  {
-    titleHi: "परिवार का व्यवसाय",
-    titleEn: "Family business",
-    body: `Owned by ${business.owner.nameEn}. Related firm: ${business.houseEn}.`,
-  },
-];
+import { useSite } from "@/components/SiteProvider";
 
 export function About() {
+  const site = useSite();
+
+  const pillars = [
+    {
+      titleHi: "थोक विक्रेता एवं कमीशन एजेन्ट्स",
+      titleEn: "Wholesale & commission",
+      body: site.taglineEn,
+    },
+    {
+      titleHi: "आलू और प्याज",
+      titleEn: "Potatoes & onions",
+      body: site.taglineEn,
+    },
+    {
+      titleHi: "परिवार का व्यवसाय",
+      titleEn: "Family business",
+      body: `Owned by ${site.owner.nameEn}. Related firm: ${site.houseEn}.`,
+    },
+  ];
+
   return (
     <section id="about" className="relative overflow-hidden bg-sand py-20 md:py-28">
       <div className="pointer-events-none absolute -right-20 top-10 size-72 rounded-full bg-gold/15 blur-3xl" />
@@ -35,10 +37,10 @@ export function About() {
             About us
           </p>
           <h2 className="font-deva mt-3 text-3xl font-bold text-maroon md:text-4xl">
-            {business.nameHi}
+            {site.nameHi}
           </h2>
           <p className="mt-2 max-w-2xl text-ink-muted md:text-lg">
-            {business.relatedFirmLabelHi}: {business.houseHi}
+            {site.relatedFirmLabelHi}: {site.houseHi}
           </p>
         </Reveal>
 
@@ -60,8 +62,8 @@ export function About() {
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
               >
                 <Image
-                  src={business.owner.image}
-                  alt={`${business.owner.nameEn} — Owner`}
+                  src={site.owner.image}
+                  alt={`${site.owner.nameEn} — Owner`}
                   fill
                   className="object-cover object-top"
                   sizes="320px"
@@ -70,13 +72,13 @@ export function About() {
                 <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/75 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-paper">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-gold-soft">
-                    {business.owner.roleEn}
+                    {site.owner.roleEn}
                   </p>
                   <p className="font-deva mt-1 text-xl font-bold">
-                    {business.owner.nameHi}
+                    {site.owner.nameHi}
                   </p>
                   <p className="font-display text-sm text-gold-soft">
-                    {business.owner.nameEn}
+                    {site.owner.nameEn}
                   </p>
                 </div>
               </motion.div>
@@ -86,25 +88,24 @@ export function About() {
           <Reveal delay={0.1}>
             <div className="border-l-4 border-maroon pl-5">
               <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-                {business.relatedFirmLabelEn} · {business.relatedFirmLabelHi}
+                {site.relatedFirmLabelEn} · {site.relatedFirmLabelHi}
               </p>
               <p className="font-deva mt-2 text-2xl font-semibold text-ink md:text-3xl">
-                {business.houseHi}
+                {site.houseHi}
               </p>
-              <p className="mt-1 text-sm text-ink-muted">{business.houseEn}</p>
+              <p className="mt-1 text-sm text-ink-muted">{site.houseEn}</p>
 
               <p className="font-deva mt-5 text-lg text-maroon">
-                प्रो० / Owner — {business.owner.nameHi}
+                प्रो० / Owner — {site.owner.nameHi}
               </p>
-              <p className="text-ink-muted">{business.owner.nameEn}</p>
+              <p className="text-ink-muted">{site.owner.nameEn}</p>
               <p className="mt-2 text-sm text-ink-muted">
-                दुकान नं. {business.shopNo} · {business.locations[0].addressHi}
+                दुकान नं. {site.shopNo} · {site.locations[0].addressHi}
               </p>
             </div>
 
             <p className="mt-6 text-ink-muted leading-relaxed">
-              {business.taglineHi}. We trade potatoes and onions from Sitamarhi
-              Mandi and Sonbarsa — led by {business.owner.nameEn}.
+              {site.taglineHi}. {site.taglineEn} — led by {site.owner.nameEn}.
             </p>
 
             <ul className="mt-8 space-y-5">
@@ -123,8 +124,8 @@ export function About() {
           <div className="relative mx-auto mt-14 w-full max-w-3xl">
             <div className="absolute -inset-2 bg-gradient-to-br from-gold/40 via-maroon/10 to-transparent" />
             <Image
-              src="/images/both-cards.png"
-              alt={`${business.nameHi} and ${business.houseHi} business cards`}
+              src={site.aboutCardImage}
+              alt={`${site.nameHi} and ${site.houseHi} business cards`}
               width={1200}
               height={700}
               className="relative w-full border border-gold/40 bg-paper object-contain p-3 shadow-[0_18px_40px_rgba(28,20,16,0.1)]"

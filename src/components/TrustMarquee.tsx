@@ -1,9 +1,10 @@
 "use client";
 
+import { useSite } from "@/components/SiteProvider";
+
 export function TrustMarquee() {
-  const line =
-    "1970 से गुणवत्ता, ईमानदारी और विश्वास की परंपरा - चार पीढ़ियों से आपके भरोसे का नाम।";
-  // Duplicate once for a seamless loop (translate -50%)
+  const site = useSite();
+  const line = site.marquee;
   const strip = Array.from({ length: 6 }, () => line);
 
   return (

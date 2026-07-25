@@ -4,12 +4,13 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { MessageCircle } from "lucide-react";
-import { business } from "@/lib/content";
 import { whatsappLink } from "@/lib/utils";
 import { GoogleMapsIcon } from "@/components/GoogleMapsIcon";
 import { InstagramIcon } from "@/components/InstagramIcon";
+import { useSite } from "@/components/SiteProvider";
 
 export function Hero() {
+  const site = useSite();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -17,7 +18,7 @@ export function Hero() {
   });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
-  const owner = business.owner;
+  const owner = site.owner;
 
   return (
     <section
@@ -27,8 +28,8 @@ export function Hero() {
     >
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
-          src="/images/hero-produce.jpg"
-          alt="Fresh potatoes and onions at the mandi"
+          src={site.heroImage}
+          alt={`${site.nameHi} — wholesale potatoes and onions`}
           fill
           priority
           className="object-cover object-center"
@@ -53,7 +54,7 @@ export function Hero() {
               className="font-deva mb-3 flex items-center gap-3 text-sm tracking-[0.2em] text-gold-soft md:text-base"
             >
               <span className="h-px w-8 bg-gold/70" aria-hidden />
-              {business.blessingHi}
+              {site.blessingHi}
               <span className="h-px w-8 bg-gold/70" aria-hidden />
             </motion.p>
 
@@ -63,7 +64,7 @@ export function Hero() {
               transition={{ duration: 0.85, delay: 0.08 }}
               className="font-deva overflow-visible text-[clamp(2.4rem,7vw,4.6rem)] font-bold leading-[1.35] text-white"
             >
-              <span className="text-shimmer">{business.nameHi}</span>
+              <span className="text-shimmer">{site.nameHi}</span>
             </motion.h1>
 
             <motion.p
@@ -73,11 +74,11 @@ export function Hero() {
               className="font-deva mt-4 text-lg font-bold leading-snug tracking-wide text-white md:text-2xl"
             >
               <span className="text-gold-bright drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                {business.relatedFirmLabelHi}
+                {site.relatedFirmLabelHi}
               </span>
               <span className="text-white/90"> — </span>
               <span className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]">
-                {business.houseHi}
+                {site.houseHi}
               </span>
             </motion.p>
 
@@ -87,8 +88,7 @@ export function Hero() {
               transition={{ duration: 0.75, delay: 0.18 }}
               className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg"
             >
-              {business.taglineEn}. दुकान नं.{" "}
-              {business.shopNo}, Sitamarhi Mandi.
+              {site.taglineEn}. {site.locations[0].detailHi || site.houseEn}.
             </motion.p>
 
             <motion.p
@@ -97,7 +97,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.22 }}
               className="mt-3 font-deva text-sm text-gold-soft"
             >
-              प्रो० — {business.owner.nameHi} ({business.owner.nameEn})
+              प्रो० — {site.owner.nameHi} ({site.owner.nameEn})
             </motion.p>
 
             <motion.div
@@ -109,7 +109,7 @@ export function Hero() {
               <a
                 href={whatsappLink(
                   owner.phone,
-                  `Namaste, I need wholesale rates from ${business.nameEn}.`,
+                  `Namaste, I need wholesale rates from ${site.nameEn}.`,
                   owner.countryCode,
                 )}
                 target="_blank"
@@ -120,7 +120,7 @@ export function Hero() {
                 Get today&apos;s rates
               </a>
               <a
-                href={business.mapsUrl}
+                href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-gold/60 hover:bg-white/10"
@@ -129,7 +129,7 @@ export function Hero() {
                 Shop on Maps
               </a>
               <a
-                href={business.instagram.url}
+                href={site.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#fd1d1d]/60 hover:bg-white/10"
@@ -140,7 +140,7 @@ export function Hero() {
             </motion.div>
 
             <motion.a
-              href={business.mapsUrl}
+              href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0 }}
@@ -149,7 +149,7 @@ export function Hero() {
               className="mt-6 inline-flex items-start gap-2 text-sm text-white/70 transition hover:text-gold-soft"
             >
               <GoogleMapsIcon className="mt-0.5 size-5 shrink-0" />
-              <span>{business.locations[0].addressEn}</span>
+              <span>{site.locations[0].addressEn}</span>
             </motion.a>
           </div>
 
@@ -162,8 +162,8 @@ export function Hero() {
             <div className="float-soft relative aspect-square">
               <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-gold/40 via-transparent to-maroon-soft/30 blur-md" />
               <Image
-                src="/images/logo.png"
-                alt={`${business.nameEn} logo`}
+                src={site.logoImage}
+                alt={`${site.nameEn} logo`}
                 fill
                 className="rounded-full object-cover gold-frame"
                 sizes="340px"

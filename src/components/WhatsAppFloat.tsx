@@ -2,17 +2,18 @@
 
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
-import { business } from "@/lib/content";
 import { whatsappLink } from "@/lib/utils";
+import { useSite } from "@/components/SiteProvider";
 
 export function WhatsAppFloat() {
-  const owner = business.owner;
+  const site = useSite();
+  const owner = site.owner;
 
   return (
     <motion.a
       href={whatsappLink(
         owner.phone,
-        `Namaste, I want wholesale rates from ${business.nameEn}.`,
+        `Namaste, I want wholesale rates from ${site.nameEn}.`,
         owner.countryCode,
       )}
       target="_blank"

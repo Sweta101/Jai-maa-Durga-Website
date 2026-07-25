@@ -4,13 +4,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { gallery } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
+import { useSite } from "@/components/SiteProvider";
 import { cn } from "@/lib/utils";
 
 const HOLD_MS = 2200;
 
 export function Gallery() {
+  const site = useSite();
+  const gallery = site.gallery;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -31,7 +33,7 @@ export function Gallery() {
       setActive((i) => (i + 1) % gallery.length);
     }, HOLD_MS);
     return () => window.clearInterval(id);
-  }, [paused, lightbox]);
+  }, [paused, lightbox, gallery.length]);
 
   useEffect(() => {
     if (lightbox === null) return;
